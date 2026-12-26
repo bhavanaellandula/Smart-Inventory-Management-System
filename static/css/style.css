@@ -1,0 +1,92 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #1e3a5f;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.nav-link {
+    margin-left: 15px;
+}
+
+/* Dashboard */
+.dashboard-title {
+    color: #1e3a5f;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.dashboard-description {
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card h5 {
+    color: #666;
+    font-size: 16px;
+}
+
+.dashboard-card h2 {
+    color: #1e3a5f;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+h2, h3, h4 {
+    font-weight: 600;
+}
+
+.btn {
+    border-radius: 6px;
+}
+
+.table {
+    background-color: white;
+}

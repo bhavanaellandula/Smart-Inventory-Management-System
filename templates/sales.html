@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sales Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+          <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card p-4 shadow">
+
+        <h2 class="mb-4">Sales Management</h2>
+
+        <form action="/sales" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">Select Product</label>
+
+                <select name="product_id" class="form-control" required>
+
+                    <option value="">Choose Product</option>
+
+                    {% for product in products %}
+
+                    <option value="{{ product['id'] }}">
+                        {{ product['name'] }}
+                        - ₹{{ product['price'] }}
+                        (Stock: {{ product['quantity'] }})
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Quantity Sold</label>
+
+                <input type="number"
+                       name="quantity"
+                       class="form-control"
+                       min="1"
+                       required>
+
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Record Sale
+            </button>
+
+            <a href="/products" class="btn btn-secondary">
+                Back to Products
+            </a>
+
+            <a href="/" class="btn btn-primary">Dashboard</a>
+<a href="/reports" class="btn btn-info">View Reports</a>
+
+        </form>
+
+    </div>
+
+    <div class="card p-4 shadow mt-4">
+    <h3 class="mb-3">Sales History</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Sale ID</th>
+                    <th>Product Name</th>
+                    <th>Quantity Sold</th>
+                    <th>Unit Price</th>
+                    <th>Total Amount</th>
+                    <th>Sale Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for sale in sales_history %}
+                <tr>
+                    <td>{{ sale['id'] }}</td>
+                    <td>{{ sale['product_name'] }}</td>
+                    <td>{{ sale['quantity'] }}</td>
+                    <td>₹{{ sale['unit_price'] }}</td>
+                    <td>₹{{ sale['total_amount'] }}</td>
+                    <td>{{ sale['sale_date'] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No sales recorded yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>
