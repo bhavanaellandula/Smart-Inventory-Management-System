@@ -90,3 +90,17 @@ The main objective of this project is to simplify inventory operations, reduce m
 
 ## Author
 Developed as a Python Flask full-stack web development project.
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Product Management
+![Products](screenshots/products.png)
+
+### Sales Management
+![Sales](screenshots/sales.png)
+
+### Reports
+![Reports](screenshots/reports.png)
